@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name</title>
+<meta name="description" content="Personal site of Your Name: writing, projects and bio.">
+<style>
+:root{
+  --ink:#12202b; --muted:#566673; --paper:#ffffff; --band:#eef2f5; --line:#d9e0e5; --accent:#0b7a75;
+  --serif:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#e8eef2; --muted:#9db0bd; --paper:#0f1a22; --band:#15232d; --line:#26384a; --accent:#4fd1c5; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:4.5rem}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.65; font-size:1.0625rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+.wrap{max-width:60rem; margin:0 auto; padding:0 1.25rem}
+.skip{position:absolute; left:-999px}
+.skip:focus{left:1rem; top:1rem; background:var(--paper); padding:.5rem 1rem; z-index:20}
+
+/* Top bar */
+.top{position:sticky; top:0; z-index:10; background:var(--paper); border-bottom:1px solid var(--line)}
+.top .wrap{display:flex; align-items:center; gap:2rem; height:3.5rem}
+.brand{font-family:var(--serif); font-weight:700; text-decoration:none; color:var(--ink); white-space:nowrap}
+.top nav{display:flex; gap:1.25rem; overflow-x:auto; font-size:.95rem}
+.top nav a{color:var(--muted); text-decoration:none; padding:.25rem 0; white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{padding:4rem 0 3.5rem}
+.hero .wrap{display:grid; grid-template-columns:15rem 1fr; gap:3rem; align-items:center}
+.photo{aspect-ratio:4/5; background:var(--band); border:1px solid var(--line); border-radius:.5rem; display:grid; place-items:center; color:var(--muted); font-size:.9rem; text-align:center; padding:1rem}
+.hero h1{font-family:var(--serif); font-size:clamp(2.4rem,6vw,3.6rem); line-height:1.08; margin:0 0 1rem; letter-spacing:-.02em}
+.hero p{font-size:1.25rem; margin:0 0 1.5rem; max-width:34rem}
+.social{display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; font-size:.95rem}
+.social a{font-weight:600}
+
+/* Sections */
+section{padding:3.5rem 0; border-top:1px solid var(--line)}
+section.alt{background:var(--band)}
+h2{font-family:var(--serif); font-size:2rem; line-height:1.2; margin:0 0 .5rem}
+.sub{color:var(--muted); margin:0 0 1.75rem}
+
+/* Writing */
+.search{width:100%; max-width:24rem; padding:.65rem .9rem; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:.4rem; margin-bottom:1rem}
+.post{display:grid; grid-template-columns:8.5rem 1fr; gap:1.5rem; padding:1.5rem 0; border-top:1px solid var(--line)}
+.post time{color:var(--muted); font-size:.9rem; padding-top:.35rem}
+.post h3{font-family:var(--serif); font-size:1.4rem; line-height:1.3; margin:0 0 .35rem}
+.post h3 a{color:var(--ink); text-decoration:none}
+.post h3 a:hover{color:var(--accent); text-decoration:underline}
+.post p{margin:0; color:var(--muted)}
+.post[hidden],.empty[hidden]{display:none}
+.more{margin-top:1rem; font:inherit; font-weight:600; padding:.65rem 1.25rem; background:transparent; color:var(--ink); border:1px solid var(--ink); border-radius:.4rem; cursor:pointer}
+.more:hover{background:var(--ink); color:var(--paper)}
+.more[hidden]{display:none}
+
+/* Featured / Bio / Media */
+.feature{display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; align-items:center}
+.feature .photo{aspect-ratio:16/10}
+.btn{display:inline-block; margin-top:.5rem; padding:.65rem 1.25rem; background:var(--accent); color:var(--paper); font-weight:600; text-decoration:none; border-radius:.4rem}
+.btn:hover{filter:brightness(1.1)}
+.bio{max-width:40rem}
+.media-item{display:grid; grid-template-columns:8.5rem 1fr; gap:1.5rem; padding:1rem 0; border-top:1px solid var(--line)}
+.media-item time{color:var(--muted); font-size:.9rem}
+.media-item p{margin:0}
+.tag{color:var(--muted); font-size:.85rem}
+
+footer{padding:2rem 0 3rem; border-top:1px solid var(--line); color:var(--muted); font-size:.9rem}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem}
+
+@media (max-width:42rem){
+  .hero .wrap,.feature{grid-template-columns:1fr; gap:1.75rem}
+  .hero{padding-top:2.5rem}
+  .photo{max-width:12rem}
+  .feature .photo{max-width:none}
+  .post,.media-item{grid-template-columns:1fr; gap:.25rem}
+  .top .wrap{gap:1rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#writing">Writing</a>
+      <a href="#featured">Featured</a>
+      <a href="#bio">Bio</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="about" style="border-top:0">
+    <div class="wrap">
+      <div class="photo" role="img" aria-label="Photo placeholder">Replace with your photo<br>(images/me.jpg)</div>
+      <div>
+        <h1>Your Name</h1>
+        <p>I'm building [your future company]. I write about [your topics] and share what I learn along the way.</p>
+        <div class="social">
+          <a href="#">X</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">GitHub</a>
+          <a href="#">Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <h2>Writing</h2>
+      <p class="sub">My latest blog posts and notes.</p>
+      <label for="q" class="skip">Search posts</label>
+      <input class="search" id="q" type="search" placeholder="Search posts" autocomplete="off">
+      <div id="posts">
+        <article class="post"><time datetime="2026-12-04">4 December 2026</time><div><h3><a href="#">My first page online</a></h3><p>Today I published my first page on my own domain. It is simple, but it is mine, and I can build anything from here.</p></div></article>
+        <article class="post"><time datetime="2026-12-01">1 December 2026</time><div><h3><a href="#">Why I want to write in public</a></h3><p>Writing helps me organize what I think. If it helps someone else too, even better.</p></div></article>
+        <article class="post"><time datetime="2026-11-25">25 November 2026</time><div><h3><a href="#">A list of things to try</a></h3><p>New colors, photos, more posts and, eventually, a contact form.</p></div></article>
+        <article class="post" hidden><time datetime="2026-11-10">10 November 2026</time><div><h3><a href="#">Choosing a brand name</a></h3><p>Notes on keeping a domain for years before knowing what to build with it.</p></div></article>
+        <article class="post" hidden><time datetime="2026-10-28">28 October 2026</time><div><h3><a href="#">What I learned about DNS</a></h3><p>A short explanation of how a domain finds a website, from a beginner's point of view.</p></div></article>
+        <article class="post" hidden><time datetime="2026-10-12">12 October 2026</time><div><h3><a href="#">Free hosting for small projects</a></h3><p>When static hosting is enough, and when it is time to move to something bigger.</p></div></article>
+      </div>
+      <p class="empty" id="empty" hidden>No posts match your search.</p>
+      <button class="more" id="more" type="button">Load more</button>
+    </div>
+  </section>
+
+  <section class="alt" id="featured">
+    <div class="wrap feature">
+      <div>
+        <h2>Featured project</h2>
+        <p>Use this space for your best talk, product, book or project. Write two or three sentences on what it is and why it matters.</p>
+        <a class="btn" href="#">Learn more</a>
+      </div>
+      <div class="photo" role="img" aria-label="Image placeholder">Image or video</div>
+    </div>
+  </section>
+
+  <section id="bio">
+    <div class="wrap">
+      <h2>Biography</h2>
+      <div class="bio">
+        <p>Write a short bio here: who you are, where you are from and what you do now.</p>
+        <p>Add a second paragraph about what you did before, what you are working on and what you hope to build next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="media">
+    <div class="wrap">
+      <h2>Media</h2>
+      <p class="sub">Interviews, podcasts, articles and talks.</p>
+      <div class="media-item"><time datetime="2026-11-20">20 November 2026</time><p><a href="#">Title of an interview or article</a> <span class="tag">· Article</span></p></div>
+      <div class="media-item"><time datetime="2026-10-05">5 October 2026</time><p><a href="#">Title of a podcast episode</a> <span class="tag">· Audio</span></p></div>
+      <div class="media-item"><time datetime="2026-09-14">14 September 2026</time><p><a href="#">Title of a video talk</a> <span class="tag">· Video</span></p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p class="sub">The best way to reach me is by email.</p>
+      <a class="btn" href="mailto:you@example.com">you@example.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Your Name © 2026</span>
+    <span><a href="#">X</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var posts=[].slice.call(document.querySelectorAll('#posts .post'));
+  var q=document.getElementById('q'), more=document.getElementById('more'), empty=document.getElementById('empty');
+  var shown=3, step=3;
+  function render(){
+    var term=q.value.trim().toLowerCase(), matches=0, visible=0;
+    posts.forEach(function(p,i){
+      var ok=!term||p.textContent.toLowerCase().indexOf(term)>-1;
+      if(ok) matches++;
+      var show=ok&&(term||i<shown);
+      p.hidden=!show;
+      if(show) visible++;
+    });
+    empty.hidden=matches>0;
+    more.hidden=!!term||shown>=posts.length;
+  }
+  more.addEventListener('click',function(){ shown+=step; render(); });
+  q.addEventListener('input',render);
+  render();
+})();
+</script>
+</body>
+</html>
